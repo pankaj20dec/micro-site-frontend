@@ -317,9 +317,9 @@ function WitnessProofsSection({
   return (
     <section className="overflow-hidden rounded-xl border border-slate-200/80 bg-white">
       <div className="border-b border-slate-100 bg-slate-50/80 px-5 py-3.5">
-        <h3 className="text-sm font-semibold text-slate-900">Witness Proofs</h3>
+        <h3 className="text-sm font-semibold text-slate-900">Identity Verification</h3>
         <p className="mt-0.5 text-xs text-slate-500">
-          {files.length} witness document{files.length === 1 ? "" : "s"} uploaded
+          {files.length} document{files.length === 1 ? "" : "s"} uploaded
         </p>
       </div>
       <AdminEvidenceFileList applicationId={applicationId} files={files} />

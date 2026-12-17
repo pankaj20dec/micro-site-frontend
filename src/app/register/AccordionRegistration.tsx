@@ -2141,8 +2141,7 @@ function SupporterForm(p: any) {
             who may be eligible to participate.
           </p>
           <p>
-            By proceeding, you confirm that you are a registered medical practitioner
-            who has provided services under private medical insurance arrangements.
+          By proceeding, you confirm that you are, or at the relevant time were, registered with the GMC and practising as a consultant, and that you have provided services under private medical insurance arrangements.
           </p>
           <p>
             The information on this site is provided for potential claimants only. If
@@ -2234,13 +2233,8 @@ function SupporterForm(p: any) {
         <label className="flex cursor-pointer items-start gap-2.5">
           <input type="checkbox" checked={p.confirm1} onChange={(e) => p.setConfirm1(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#802B7D]" />
           <span className="text-xs leading-relaxed text-zinc-500">
-            I confirm that I am a registered medical practitioner. I further confirm
-            that I recognise that the information that I will view if I continue in the
-            process is confidential and that I will keep it confidential; and by
-            continuing, I confirm that I am not an employee of BUPA Insurance Limited or
-            AXA PPP or a partner or employee of a professional adviser acting on behalf
-            of BUPA Insurance Limited or AXA PPP. Any person in this excluded category
-            who proceeds will knowingly do so in breach of confidence.
+          I confirm that I am, or at the relevant time was, registered with the GMC and practising as a consultant. I further confirm that…
+          Leave the rest of the paragraph exactly as it is.
           </span>
         </label>
         <label className="flex cursor-pointer items-start gap-2.5">
@@ -3783,7 +3777,7 @@ function LegalDocumentIntroSection({ membershipType }: { membershipType: string 
 
       <div className="mt-4 space-y-4 text-[16px] font-medium leading-[28px] text-[#263238]">
         <p>
-        You are now completing the formal legal registration to participate in the collective action. You should proceed only if you are a medical practitioner who may be eligible to participate. By proceeding, you confirm that you are a registered medical practitioner who has provided services under private medical insurance arrangements. If you are employed by or represent the defendant insurance companies BUPA Insurance Limited or AXA PPP you should not proceed.
+        You are now completing the formal legal registration to participate in the collective action. You should proceed only if you are, or at the relevant time were, registered with the GMC and practising as a consultant, and may be eligible to participate. By proceeding, you confirm that you are, or at the relevant time were, registered with the GMC and practising as a consultant, and that you have provided services under private medical insurance arrangements. If you are employed by or represent the defendant insurance companies BUPA Insurance Limited or AXA PPP you should not proceed.
         </p>
         <p>
         This section is prepared by solicitors Harcus Parker and its counsel Suzanne Rab and involves:
