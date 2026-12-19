@@ -61,6 +61,55 @@ export async function fetchAdminUsers(params: {
   return data as AdminUsersResponse;
 }
 
+export interface AdminAuditActor {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  role: AdminUserSummary["role"];
+}
+
+export interface AdminAuditLog {
+  id: string;
+  actorId: string;
+  actor: AdminAuditActor;
+  action: string;
+  targetId: string | null;
+  targetType: string | null;
+  metadata: Record<string, unknown> | null;
+  createdAt: string;
+}
+
+export type AdminAuditLogsResponse = Omit<AdminUsersResponse, "users"> & {
+  logs: AdminAuditLog[];
+};
+
+export async function fetchAdminAuditLogs(params: {
+  actorId?: string;
+  action?: string;
+  page?: number;
+  limit?: number;
+} = {}): Promise<AdminAuditLogsResponse> {
+  const qs = new URLSearchParams();
+  if (params.actorId) qs.set("actorId", params.actorId);
+  if (params.action) qs.set("action", params.action);
+  if (params.page) qs.set("page", String(params.page));
+  if (params.limit) qs.set("limit", String(params.limit));
+
+  const query = qs.toString();
+  const res = await fetch(
+    `${getApiBase()}/api/admin/users/audit-log/all${query ? `?${query}` : ""}`,
+    { headers: authHeaders() }
+  );
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const message =
+      typeof data.error === "string" ? data.error : "Failed to load audit log";
+    throw Object.assign(new Error(message), { status: res.status });
+  }
+  return data as AdminAuditLogsResponse;
+}
+
 export async function impersonateAdminUser(id: string) {
   const res = await fetch(`${getApiBase()}/api/admin/users/${id}/impersonate`, {
     method: "POST",

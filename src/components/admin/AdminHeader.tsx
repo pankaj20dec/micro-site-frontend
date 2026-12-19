@@ -15,6 +15,8 @@ const PAGE_TITLES: Record<string, string> = {
   "/admin/modals": "Modal Popups",
   "/admin/users": "Users",
   "/admin/leads": "Contact Leads",
+  "/admin/payments": "Payment Refunds",
+  "/admin/audit-log": "Audit log",
   "/admin/register": "Register Admin",
   "/admin/login": "Sign In",
 };
